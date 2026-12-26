@@ -1967,8 +1967,8 @@ document.getElementById("b").onclick=__go;
       return r.arrayBuffer();
     }).then(function(buf){
       line("FAN  loaded "+buf.byteLength+" bytes","ok");
-      var ip=location.hostname||"127.0.0.1";
-      line("FAN  sending to "+ip+":9090","warn");
+      var ip="127.0.0.1";
+      line("FAN  sending to 127.0.0.1:9090","warn");
       var xhr=new XMLHttpRequest();
       xhr.open("POST","http://"+ip+":9090/",true);
       xhr.timeout=5000;
