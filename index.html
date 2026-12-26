@@ -11,130 +11,130 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>webkit 14.05</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#000;color:#eee;overflow:hidden}
-body{font:13px/1.55 "Courier New",monospace;display:flex;flex-direction:column;position:relative}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0a0a12;color:#e5e7eb;overflow:hidden;font-family:"Courier New",monospace}
+body{display:flex;flex-direction:column;position:relative}
 
-/* Full-screen binary code — high visibility */
+/* Full-screen purple binary code background */
 #bg-code{
   position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  color:#c084fc;opacity:.45;font-size:15px;line-height:1.45;
-  font-family:"Courier New",monospace;white-space:pre;
-  width:100%;height:100%;
-  animation:scrollUp 25s linear infinite;
-  text-shadow:0 0 8px #7c3aed;
+  color:#7c3aed;opacity:0.35;font-size:14px;line-height:1.6;
+  white-space:pre;width:100%;height:300%;
+  animation:scrollUp 30s linear infinite;
+  font-family:"Courier New",monospace;
 }
-@keyframes scrollCode{
+@keyframes scrollUp{
   0%{transform:translateY(0)}
-  100%{transform:translateY(-35%)}
+  100%{transform:translateY(-66%)}
+}
+
+/* Main glass container */
+#main-wrap{
+  position:relative;z-index:2;margin:20px auto;width:min(920px,94vw);
+  background:rgba(12,12,20,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(167,139,250,.25);border-radius:16px;
+  display:flex;flex-direction:column;height:calc(100% - 40px);overflow:hidden;
+  box-shadow:0 8px 40px rgba(0,0,0,.5);
 }
 
 #hdr{
-  position:relative;z-index:2;
-  padding:14px 18px;border-bottom:1px solid rgba(139,92,246,.3);
-  background:rgba(0,0,0,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:flex;align-items:center;gap:12px;flex:0 0 auto;
+  padding:16px 20px;border-bottom:1px solid rgba(167,139,250,.15);
+  display:flex;align-items:center;gap:14px;flex:0 0 auto;
 }
-#hdr b{font-size:14px;font-weight:400;letter-spacing:2px;color:#fff;text-shadow:0 1px 3px #000}
-#hdr span{font-size:11px;letter-spacing:1px;color:#ddd;text-shadow:0 1px 2px #000}
-#hdr .st{margin-left:auto;font-size:11px;letter-spacing:1px;color:#eee;text-shadow:0 1px 2px #000}
-#hdr .st.ok{color:#fff}
-#hdr .st.bad{color:#fca5a5}
-#hdr .st.run{color:#e9d5ff}
+#logo{
+  width:42px;height:42px;background:linear-gradient(135deg,#7c3aed,#a78bfa);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:22px;color:#fff;flex-shrink:0;
+}
+#hdr-text{display:flex;flex-direction:column}
+#hdr b{font-size:18px;font-weight:600;letter-spacing:1px;color:#fff}
+#hdr span{font-size:12px;color:#a78bfa;margin-top:2px}
+#hdr .st{
+  margin-left:auto;font-size:12px;letter-spacing:1px;color:#4ade80;
+  display:flex;align-items:center;gap:6px;
+}
+#hdr .st::before{content:"";width:8px;height:8px;background:#4ade80;border-radius:50%;display:inline-block}
+#hdr .st.ok{color:#4ade80}
+#hdr .st.bad{color:#f87171}
+#hdr .st.run{color:#c4b5fd}
+#hdr .st.run::before{background:#c4b5fd}
+
+#log-header{
+  padding:10px 20px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(167,139,250,.1);flex:0 0 auto;
+}
+#log-header span{font-size:11px;letter-spacing:1.5px;color:#a78bfa;display:flex;align-items:center;gap:8px}
+#log-header span::before{content:"";width:6px;height:6px;background:#a78bfa;border-radius:50%}
+#log-actions{display:flex;gap:12px;font-size:11px;color:#9ca3af}
+#log-actions button{background:none;border:none;color:#9ca3af;cursor:pointer;font:inherit}
 
 #log{
-  position:relative;z-index:2;
-  flex:1 1 auto;overflow-y:auto;padding:16px 18px;
-  background:rgba(0,0,0,.10);
-  white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.7;color:#f3f4f6;
-  text-shadow:0 1px 2px #000;
+  flex:1 1 auto;overflow-y:auto;padding:12px 20px;
+  font-size:12px;line-height:1.65;color:#d1d5db;
+  white-space:pre-wrap;word-break:break-word;
 }
-#log .ok{color:#fff}
-#log .bad{color:#fecaca}
-#log .warn{color:#e5e7eb}
-#log .dim{color:#c4b5fd}
+#log .ok{color:#4ade80}
+#log .bad{color:#fca5a5}
+#log .warn{color:#fbbf24}
+#log .dim{color:#9ca3af}
 
-#bar{height:2px;background:rgba(139,92,246,.2);flex:0 0 2px;position:relative;z-index:2}
+#bar{height:2px;background:rgba(167,139,250,.15);flex:0 0 2px}
 #bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#a78bfa);transition:width .3s}
 #bar.bad i{background:#f87171}
-#bar.ok i{background:#fff}
+#bar.ok i{background:#4ade80}
+
+#btn-wrap{padding:16px 20px 8px;flex:0 0 auto}
+#b{
+  display:block;width:100%;padding:18px;margin:0;
+  background:linear-gradient(90deg,#7c3aed,#a855f7);
+  color:#fff;border:none;border-radius:12px;
+  font:700 18px/1 "Courier New",monospace;letter-spacing:3px;cursor:pointer;
+  box-shadow:0 4px 20px rgba(168,85,247,.4);
+  position:relative;
+}
+#b::before{content:"♛ ";font-size:16px}
+#b:active{transform:scale(.98);filter:brightness(1.1)}
+#b.off,#b:disabled{opacity:.5;cursor:default}
 
 #foot{
-  position:relative;z-index:2;
-  padding:10px 18px;border-top:1px solid rgba(139,92,246,.25);
-  background:rgba(0,0,0,.10);
-  flex:0 0 auto;color:#c4b5fd;font-size:11px;letter-spacing:1px;
-  text-shadow:0 1px 2px #000;
+  padding:8px 20px 16px;text-align:center;color:#a78bfa;
+  font-size:12px;letter-spacing:.5px;flex:0 0 auto;
 }
 
-#b{
-  display:block;width:100%;margin:8px 0 0;padding:16px 12px;
-  background:rgba(0,0,0,.10);color:#fff;
-  border:1px solid rgba(139,92,246,.5);border-radius:6px;
-  font:700 15px/1 "Courier New",monospace;letter-spacing:4px;cursor:pointer;
-  position:relative;z-index:2;
-  text-shadow:0 1px 2px #000;
-}
-#b:active{background:rgba(139,92,246,.35)}
-#b.off,#b:disabled{opacity:.45;cursor:default}
-
-#btn-hen,#payload-select,#btn-log{display:none!important}
-#msg,#out{display:none!important}
+#btn-hen,#payload-select,#btn-log,#msg,#out{display:none!important}
 </style>
 </head>
 <body>
 <div id="bg-code"></div>
 <script>
 (function(){
-  var el = document.getElementById("bg-code");
-  if(!el) return;
-  var lines = [];
-  for(var i=0; i<96; i++){
-    var line = "";
-    for(var j=0; j<192; j++){
-      line += (Math.random() > 0.5 ? "1" : "0");
-      if((j+1) % 8 === 0) line += " ";
+  var el=document.getElementById("bg-code");
+  if(!el)return;
+  var lines=[];
+  for(var i=0;i<100;i++){
+    var line="";
+    for(var j=0;j<200;j++){
+      line+=(Math.random()>0.5?"1":"0");
+      if((j+1)%8===0)line+=" ";
     }
     lines.push(line);
   }
-  var text = lines.join("\n");
-  el.textContent = text + "\n" + text + "\n" + text;
-  el.style.position = "fixed";
-  el.style.top = "0";
-  el.style.left = "0";
-  el.style.width = "100%";
-  el.style.height = "300%";
-  el.style.zIndex = "0";
-  el.style.pointerEvents = "none";
-  el.style.color = "#c084fc";
-  el.style.opacity = "0.45";
-  el.style.fontSize = "16px";
-  el.style.lineHeight = "1.5";
-  el.style.fontFamily = "Courier New, monospace";
-  el.style.whiteSpace = "pre";
-  el.style.animation = "scrollUp 25s linear infinite";
+  el.textContent=lines.join("\n")+"\n"+lines.join("\n");
 })();
 </script>
-<style>
-@keyframes scrollUp {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-66%); }
-}
-</style>
-
-
-
-
+<div id="main-wrap">
 
 <div id="hdr">
-  <b>PERC ;)</b>
-  <span id="hdr-fw">PS4 14.05</span>
+  <div id="logo">P</div>
+  <div id="hdr-text"><b>PERC ;)</b><span id="hdr-fw">PS4 14.05</span></div>
   <div id="hdr-st" class="st">READY</div>
 </div>
+<div id="log-header"><span>EXPLOIT LOG</span><div id="log-actions"><button type="button">COPY LOG</button><button type="button">CLEAR</button></div></div>
 <div id="bar"><i id="fill"></i></div>
 <div id="log"></div>
-<button id="b" type="button">ROOT</button>
-<div id="foot"> percoswrld · fixed by community</div>
+<div id="btn-wrap"><button id="b" type="button">ROOT</button></div>
+<div id="foot">percoswrld · fixed by community</div>
+</div><!-- /main-wrap -->
 <!-- Hidden compatibility controls: retained for the original script. -->
 <select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
 <button id="btn-hen" type="button" disabled>GOLDHEN</button>
