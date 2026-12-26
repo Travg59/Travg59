@@ -1968,12 +1968,12 @@ document.getElementById("b").onclick=__go;
     }).then(function(buf){
       line("FAN  loaded "+buf.byteLength+" bytes","ok");
       var ip=location.hostname||"127.0.0.1";
-      line("FAN  sending to "+ip+":9021","warn");
+      line("FAN  sending to "+ip+":9090","warn");
       var xhr=new XMLHttpRequest();
-      xhr.open("POST","http://"+ip+":9021/",true);
+      xhr.open("POST","http://"+ip+":9090/",true);
       xhr.timeout=5000;
       xhr.onload=xhr.onerror=xhr.ontimeout=function(){
-        line(xhr.status===0||xhr.status===200?"FAN  sent to 9021":"FAN  send failed","ok");
+        line(xhr.status===0||xhr.status===200?"FAN  sent to 9090":"FAN  send failed","ok");
         btn.disabled=false;
         btn.textContent="FAN THRESHOLD";
       };
