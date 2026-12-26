@@ -96,6 +96,17 @@ body{display:flex;flex-direction:column;position:relative}
 #b:active{transform:scale(.98);filter:brightness(1.1)}
 #b.off,#b:disabled{opacity:.5;cursor:default}
 
+
+#fan-btn-wrap{padding:0 20px 8px;flex:0 0 auto}
+#fan-btn{
+  display:block;width:100%;padding:14px;margin:0;
+  background:linear-gradient(90deg,#5b21b6,#7c3aed);
+  color:#fff;border:none;border-radius:10px;
+  font:700 15px/1 "Courier New",monospace;letter-spacing:2px;cursor:pointer;
+}
+#fan-btn:active{transform:scale(.98)}
+#fan-btn.off,#fan-btn:disabled{opacity:.5;cursor:default}
+
 #foot{
   padding:8px 20px 16px;text-align:center;color:#a78bfa;
   font-size:12px;letter-spacing:.5px;flex:0 0 auto;
@@ -133,6 +144,9 @@ body{display:flex;flex-direction:column;position:relative}
 <div id="bar"><i id="fill"></i></div>
 <div id="log"></div>
 <div id="btn-wrap"><button id="b" type="button">ROOT</button></div>
+
+<div id="fan-btn-wrap"><button id="fan-btn" type="button">FAN THRESHOLD</button></div>
+
 <div id="foot">percoswrld · fixed by community</div>
 </div><!-- /main-wrap -->
 <!-- Hidden compatibility controls: retained for the original script. -->
@@ -1936,6 +1950,52 @@ document.getElementById("b").onclick=__go;
   });
   window.addEventListener("pagehide", function () {
     sendTail("PAGEHIDE");
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var fanBtn = document.getElementById("fan-btn");
+  var logEl = document.getElementById("log");
+  if(!fanBtn) return;
+
+  function addLine(text, cls){
+    if(!logEl) return;
+    var row = document.createElement("div");
+    row.textContent = text;
+    if(cls) row.className = cls;
+    logEl.appendChild(row);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  fanBtn.addEventListener("click", function(){
+    if(fanBtn.disabled) return;
+    fanBtn.disabled = true;
+    fanBtn.textContent = "LOADING...";
+    addLine("FAN  fetching fan_control.elf", "warn");
+
+    fetch("fan_control.elf")
+      .then(function(r){
+        if(!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      })
+      .then(function(buf){
+        addLine("FAN  loaded " + buf.byteLength + " bytes", "ok");
+        addLine("FAN  ELF ready — send to PS4 payload port (9021) or use binloader", "ok");
+        // Store it so other tools / GoldHEN binloader can pick it up if desired
+        window.__fanElf = buf;
+        fanBtn.textContent = "LOADED";
+        setTimeout(function(){
+          fanBtn.disabled = false;
+          fanBtn.textContent = "FAN THRESHOLD";
+        }, 2000);
+      })
+      .catch(function(err){
+        addLine("FAN  failed: " + err.message, "bad");
+        fanBtn.disabled = false;
+        fanBtn.textContent = "FAN THRESHOLD";
+      });
   });
 })();
 </script>
